@@ -1,0 +1,7 @@
+# App Store Connect metadata may point at the .html URLs served by the
+# previous verseloop.pshippy-245.workers.dev site. Pages serves
+# extensionless canonicals; keep the rules explicit so the switch cannot
+# silently break those URLs.
+/support.html /support 308
+/privacy.html /privacy 308
+/index.html / 308

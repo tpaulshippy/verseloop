@@ -9,3 +9,4 @@ VerseLoop.xcodeproj/project.xcworkspace/xcuserdata/
 node_modules/
 .dev.vars
 .wrangler/
+sites/marketing/dist/

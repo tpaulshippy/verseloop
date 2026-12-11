@@ -1,0 +1,10 @@
+{
+  "name": "@verseloop/marketing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static marketing site for verseloop.syftlearning.app root (/) — currently hosted on the syftlearning.app subdomain pending a dedicated domain",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs"
+  }
+}

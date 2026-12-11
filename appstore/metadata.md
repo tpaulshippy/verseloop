@@ -2,11 +2,12 @@
 # Canonical copy-paste source. All fields verified Oct 2026.
 # Bundle: com.tpaulshippy.verseloop · v1.0 · iPhone-only · iOS 17+
 
-## URLs (live, served by Cloudflare Worker)
-- Privacy Policy URL: https://verseloop.pshippy-245.workers.dev/privacy
-- Support URL: https://verseloop.pshippy-245.workers.dev/support
-- Marketing URL (optional): https://github.com/tpaulshippy/verseloop
-- Data deletion info: https://verseloop.pshippy-245.workers.dev/support#delete-my-data
+## URLs (live)
+- Privacy Policy URL: https://verseloop.syftlearning.app/privacy
+- Support URL: https://verseloop.syftlearning.app/support
+- Marketing URL (optional): https://verseloop.syftlearning.app/
+- App Store: https://apps.apple.com/us/app/verse-loop-daily/id6821447349
+- Data deletion info: https://verseloop.syftlearning.app/support#delete-my-data
   (in-app: Settings → Delete All My Data — one tap, no account, deletes local + cloud + rotates sync code)
 - In-app privacy link: Settings → Privacy & Support → Privacy Policy (same URL as above, reachable with no login)
 
@@ -87,7 +88,7 @@ bible,esv,scripture,memory,memorize,verses,spaced,repetition
 - To test ESV fetch: Verses → + → type "John 1:1" → Fetch ESV text (uses production Worker + server-side key; no setup needed by reviewer).
 - Sync code is auto-generated per install and never shown; Push/Pull is an encrypted backup for that device. To test multi-device move, use Settings → JSON export/import.
 - Delete My Data: Settings → Delete All My Data → Delete everything (confirmation dialog). Clears local + DELETEs cloud snapshot + rotates code.
-- Privacy Policy is in-app: Settings → Privacy & Support → Privacy Policy (https://verseloop.pshippy-245.workers.dev/privacy), reachable with no login.
+- Privacy Policy is in-app: Settings → Privacy & Support → Privacy Policy (https://verseloop.syftlearning.app/privacy), reachable with no login.
 - ESV rights: text is fetched at runtime via licensed api.esv.org key (server-side), never bundled; attribution in Settings → About and store description. Demo seeds are public-domain KJV.
 - Contact: https://github.com/tpaulshippy/verseloop/issues
 

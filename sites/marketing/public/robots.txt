@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://verseloop.syftlearning.app/sitemap.xml

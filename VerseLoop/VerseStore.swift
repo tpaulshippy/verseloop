@@ -198,10 +198,11 @@ final class VerseStore: ObservableObject {
     // server-side only, so neither is user-visible anymore.
     static let workerBaseURL = "https://verseloop.pshippy-245.workers.dev"
 
-    /// Public App Store URLs (served by the Worker, sources in appstore/).
-    static let privacyPolicyURL = URL(string: "https://verseloop.pshippy-245.workers.dev/privacy")!
-    static let supportURL = URL(string: "https://verseloop.pshippy-245.workers.dev/support")!
-    static let dataDeletionURL = URL(string: "https://verseloop.pshippy-245.workers.dev/support#delete-my-data")!
+    /// Public URLs on the marketing site (Cloudflare Pages, sites/marketing/;
+    /// page content sources in appstore/).
+    static let privacyPolicyURL = URL(string: "https://verseloop.syftlearning.app/privacy")!
+    static let supportURL = URL(string: "https://verseloop.syftlearning.app/support")!
+    static let dataDeletionURL = URL(string: "https://verseloop.syftlearning.app/support#delete-my-data")!
 
     @Published var syncCode: String {
         didSet { UserDefaults.standard.set(syncCode, forKey: "verseloop.synccode") }
