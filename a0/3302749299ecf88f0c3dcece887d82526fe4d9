@@ -1,0 +1,14 @@
+VerseLoop.xcodeproj/project.pbxproj
+  h_6bbd00fe0a456a 254,279,343,364
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a03302749299ecf88f0c3dcece887d82526fe4d9",
+  "prompts": {},
+  "humans": {
+    "h_6bbd00fe0a456a": {
+      "author": "Paul Shippy <pshippy@gmail.com>"
+    }
+  }
+}
