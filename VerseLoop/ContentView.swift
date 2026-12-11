@@ -1,27 +1,58 @@
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
+import CoreMotion
 
 extension Notification.Name {
     static let deviceDidShake = Notification.Name("verseloop.shake")
 }
 
-final class ShakeVC: UIViewController {
-    override func motionEnded(_ motion: UIEvent.EventSubtype, with event: UIEvent?) {
-        if motion == .motionShake {
-            NotificationCenter.default.post(name: .deviceDidShake, object: nil)
+/// Shake-to-forgive detector.
+///
+/// The obvious UIKit approach (a view controller overriding `motionEnded`
+/// and becoming first responder) cannot work in the review screen: the
+/// hidden capture text field must stay first responder for the keyboard
+/// and constantly reclaims it, so shake motion events never reach a
+/// background view controller. Detect shakes with CoreMotion instead,
+/// which is independent of the responder chain.
+struct ShakeDetector: UIViewControllerRepresentable {
+    final class Coordinator {
+        private let motion = CMMotionManager()
+        private var lastShake = Date.distantPast
+
+        func start() {
+            guard motion.isAccelerometerAvailable, !motion.isAccelerometerActive else { return }
+            motion.accelerometerUpdateInterval = 0.05
+            motion.startAccelerometerUpdates(to: .main) { [weak self] data, _ in
+                guard let self, let data else { return }
+                let a = data.acceleration
+                let magnitude = (a.x * a.x + a.y * a.y + a.z * a.z).squareRoot()
+                // Resting magnitude is ~1g; a deliberate shake peaks well past 2.8g.
+                let now = Date()
+                if magnitude > 2.8, now.timeIntervalSince(lastShake) > 0.6 {
+                    lastShake = now
+                    NotificationCenter.default.post(name: .deviceDidShake, object: nil)
+                }
+            }
+        }
+
+        func stop() {
+            if motion.isAccelerometerActive { motion.stopAccelerometerUpdates() }
         }
     }
-    override var canBecomeFirstResponder: Bool { true }
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        becomeFirstResponder()
-    }
-}
 
-struct ShakeDetector: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -> ShakeVC { ShakeVC() }
-    func updateUIViewController(_ uiViewController: ShakeVC, context: Context) {}
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIViewController(context: Context) -> UIViewController {
+        context.coordinator.start()
+        return UIViewController()
+    }
+
+    func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
+
+    static func dismantleUIViewController(_ uiViewController: UIViewController, coordinator: Coordinator) {
+        coordinator.stop()
+    }
 }
 
 struct ContentView: View {
