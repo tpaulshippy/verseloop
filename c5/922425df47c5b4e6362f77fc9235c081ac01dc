@@ -1,0 +1,14 @@
+VerseLoop/ContentView.swift
+  h_6bbd00fe0a456a 4,10-40,43-48,51-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c5922425df47c5b4e6362f77fc9235c081ac01dc",
+  "prompts": {},
+  "humans": {
+    "h_6bbd00fe0a456a": {
+      "author": "Paul Shippy <pshippy@gmail.com>"
+    }
+  }
+}
